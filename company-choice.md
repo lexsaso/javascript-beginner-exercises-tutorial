@@ -22,3 +22,8 @@ Implementaremos un sistema de **RAG (Retrieval-Augmented Generation)** utilizand
 
 ## 🔒 5. Consideraciones de Seguridad
 Dado que es el sector salud, se aplicará anonimización de datos (eliminación de nombres y DNI) antes de enviarlos a cualquier modelo de IA externo.
+Privacidad de Datos (GDPR/HIPAA): Se implementará una capa de anonimización para eliminar nombres, DNI y datos de contacto antes de que la información sea procesada por el modelo de lenguaje (LLM).
+
+Seguridad de la Infraestructura: El acceso a la carpeta /data estará restringido y las claves de API (OpenAI/Anthropic) se gestionarán mediante variables de entorno seguras en el archivo .env, nunca exponiéndolas en el código.
+
+Validación Humana (Human-in-the-loop): El sistema no tomará decisiones médicas autónomas; siempre generará borradores para que la Dra. Elena Rodríguez o el personal médico validen la información antes de guardarla en el historial oficial.
