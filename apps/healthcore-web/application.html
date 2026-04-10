@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Request Appointment | HealthCore</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-50 py-12 px-4">
+    <div class="max-w-3xl mx-auto bg-white p-8 rounded-2xl shadow-lg">
+        <header class="mb-8 border-b pb-6 flex justify-between items-center">
+            <div>
+                <h1 class="text-3xl font-extrabold text-blue-700" data-i18n="form_title">Patient Inquiry</h1>
+                <p class="text-slate-500" data-i18n="form_subtitle">Complete the information below to request a call.</p>
+            </div>
+            <button type="button" onclick="toggleLanguage()" class="bg-slate-100 text-slate-700 px-4 py-2 rounded-lg font-bold" id="langSwitcher">ES</button>
+        </header>
+
+        <div id="formNotice" class="hidden bg-amber-50 border-l-4 border-amber-500 p-4 text-amber-800 mb-6 rounded-r-lg"></div>
+
+        <div id="successMsg" class="hidden bg-green-50 border-l-4 border-green-500 p-6 text-green-700 mb-6 rounded-r-lg">
+            <h2 class="font-bold text-xl mb-2" data-i18n="success_h">Thank you for contacting HealthCore.</h2>
+            <p data-i18n="success_p">We have received your inquiry. A member of our reception team will contact you within 1 business day.</p>
+            <a href="index.html" class="mt-4 inline-block font-bold underline" data-i18n="back_home">Return to Homepage</a>
+        </div>
+
+        <form id="appointmentForm" class="space-y-6">
+            <div class="grid md:grid-cols-2 gap-6">
+                <div>
+                    <label for="firstName" class="block font-bold mb-2" data-i18n="l_fname">First Name</label>
+                    <input id="firstName" type="text" name="first_name" class="w-full border p-3 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none" placeholder="John" autocomplete="given-name" required>
+                    <p class="error text-red-500 text-sm mt-1 hidden" id="err_first_name" data-i18n="err_name">Name must contain only letters and at least 2 characters.</p>
+                </div>
+                <div>
+                    <label for="lastName" class="block font-bold mb-2" data-i18n="l_lname">Last Name</label>
+                    <input id="lastName" type="text" name="last_name" class="w-full border p-3 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none" placeholder="Doe" autocomplete="family-name" required>
+                    <p class="error text-red-500 text-sm mt-1 hidden" id="err_last_name" data-i18n="err_name">Name must contain only letters and at least 2 characters.</p>
+                </div>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-6">
+                <div>
+                    <label for="dobInput" class="block font-bold mb-2" data-i18n="l_dob">Date of Birth</label>
+                    <input type="date" name="date_of_birth" id="dobInput" class="w-full border p-3 rounded-lg outline-none" required>
+                </div>
+                <div>
+                    <label for="phoneInput" class="block font-bold mb-2" data-i18n="l_phone">Phone Number (+Country Code)</label>
+                    <input id="phoneInput" type="tel" name="phone" class="w-full border p-3 rounded-lg outline-none" placeholder="+1 305 555 0191" autocomplete="tel" required>
+                    <p class="error text-red-500 text-sm mt-1 hidden" id="err_phone" data-i18n="err_phone">Enter a valid phone number with country code.</p>
+                </div>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-6">
+                <div>
+                    <label for="serviceInput" class="block font-bold mb-2" data-i18n="l_service">Required Service</label>
+                    <select name="service_type" id="serviceInput" class="w-full border p-3 rounded-lg outline-none" required>
+                        <option value="" data-i18n="opt_select">Select...</option>
+                        <option value="Primary Care" data-i18n="opt_primary">Primary Care</option>
+                        <option value="Chronic Disease Management" data-i18n="opt_chronic">Chronic Disease Management</option>
+                        <option value="Paediatric Care" data-i18n="opt_paediatric">Paediatric Care</option>
+                        <option value="Specialist Consultation" data-i18n="opt_specialist">Specialist Consultation</option>
+                    </select>
+                </div>
+                <div>
+                    <label for="clinicInput" class="block font-bold mb-2" data-i18n="l_clinic">Preferred Clinic</label>
+                    <select name="preferred_clinic" id="clinicInput" class="w-full border p-3 rounded-lg outline-none" required>
+                        <option value="" data-i18n="opt_select">Select...</option>
+                        <option value="HealthCore Austin Central">HealthCore Austin Central</option>
+                        <option value="HealthCore San Antonio">HealthCore San Antonio</option>
+                        <option value="HealthCore Miami">HealthCore Miami</option>
+                        <option value="HealthCore Atlanta">HealthCore Atlanta</option>
+                    </select>
+                </div>
+            </div>
+
+            <div>
+                <label class="block font-bold mb-2" data-i18n="l_insurance_q">Do you have medical insurance?</label>
+                <div class="flex space-x-6">
+                    <label><input type="radio" name="has_insurance" value="Yes" class="mr-2"> <span data-i18n="v_yes">Yes</span></label>
+                    <label><input type="radio" name="has_insurance" value="No" class="mr-2" checked> <span data-i18n="v_no">No</span></label>
+                </div>
+            </div>
+
+            <div id="insuranceSection" class="hidden bg-slate-50 p-4 rounded-lg border space-y-4">
+                <input type="text" name="insurance_provider" class="w-full border p-3 rounded-lg" placeholder="Provider Name" data-i18n-ph="ph_provider">
+                <input type="text" name="insurance_member_id" class="w-full border p-3 rounded-lg" placeholder="Member ID" data-i18n-ph="ph_mid">
+            </div>
+
+            <div>
+                <label for="concernText" class="block font-bold mb-2" data-i18n="l_concern">Reason for consultation</label>
+                <textarea name="health_concern" id="concernText" rows="4" class="w-full border p-3 rounded-lg" minlength="20" maxlength="500"></textarea>
+                <div class="text-right text-sm text-slate-500" id="charCounter">0 / 500</div>
+            </div>
+
+            <label class="flex items-start space-x-3 text-sm">
+                <input type="checkbox" name="contact_consent" required class="mt-1">
+                <span data-i18n="l_consent">I consent to HealthCore contacting me to confirm the appointment.</span>
+            </label>
+
+            <div class="bg-blue-50 p-4 rounded-lg text-sm text-blue-800" data-i18n="partner_note">
+                Are you a healthcare provider or organization? Contact partnerships@healthcore.com
+            </div>
+
+            <button type="submit" class="w-full bg-blue-700 text-white py-4 rounded-xl font-extrabold text-lg hover:bg-blue-800 transition shadow-lg" data-i18n="submit_btn">Send Inquiry</button>
+        </form>
+    </div>
+    <script src="validation.js"></script>
+</body>
+</html>
